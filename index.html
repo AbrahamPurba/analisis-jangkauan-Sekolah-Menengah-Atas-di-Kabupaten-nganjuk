@@ -19,10 +19,91 @@
             padding: 0;
             margin: 0;
         }
+
+        /* Styling Welcome Box / Modal Overlay */
+        #welcome-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4); /* Overlay gelap transparan */
+            backdrop-filter: blur(8px); /* Efek blur background */
+            -webkit-backdrop-filter: blur(8px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999; /* Memastikan berada di paling atas peta */
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+
+        .welcome-box {
+            background: rgba(255, 255, 255, 0.85);
+            padding: 30px 40px;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            max-width: 500px;
+            width: 90%;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .welcome-box h1 {
+            font-size: 24px;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .welcome-box p {
+            font-size: 16px;
+            color: #7f8c8d;
+            margin-bottom: 25px;
+        }
+
+        .welcome-btn {
+            background-color: #2a94b3;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            box-shadow: 0 4px 15px rgba(42, 148, 179, 0.4);
+        }
+
+        .welcome-btn:hover {
+            background-color: #1f6f87;
+            transform: translateY(-2px);
+        }
+
+        .welcome-btn:active {
+            transform: translateY(0);
+        }
+
+        /* Class untuk menghilangkan overlay */
+        .hide-overlay {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
         </style>
-        <title>ANLISIS JANGKAUAN SMA DI KABUPATEN NGANJUK</title>
+        <title>ANALISIS JANGKAUAN SMA DI KABUPATEN NGANJUK</title>
     </head>
     <body>
+        <div id="welcome-overlay">
+            <div class="welcome-box">
+                <h1>ANALISIS JANGKAUAN SMA<br>DI KABUPATEN NGANJUK</h1>
+                <p>Oleh: <strong>Abraham Erta Junasdav Purba</strong></p>
+                <button class="welcome-btn" id="close-btn">Lihat Peta</button>
+            </div>
+        </div>
+
         <div id="map">
         </div>
         <script src="js/qgis2web_expressions.js"></script>
@@ -43,6 +124,11 @@
         <script src="data/SMA_Di_Nganjuk_FIX_3.js"></script>
         <script src="data/Batas_admin_nganjuk_4.js"></script>
         <script>
+        // Fungsi Javascript untuk menutup Welcome Box
+        document.getElementById('close-btn').addEventListener('click', function() {
+            document.getElementById('welcome-overlay').classList.add('hide-overlay');
+        });
+
         var map = L.map('map', {
             zoomControl:false, maxZoom:28, minZoom:1
         }).fitBounds([[-7.8658306998050245,111.58836550555067],[-7.400382583261895,112.28653768036536]]);
@@ -117,7 +203,7 @@
             return this._div;
         };
         title.update = function () {
-            this._div.innerHTML = '<h2>ANLISIS JANGKAUAN SMA DI KABUPATEN NGANJUK</h2>';
+            this._div.innerHTML = '<h2>ANALISIS JANGKAUAN SMA DI KABUPATEN NGANJUK</h2>';
         };
         title.addTo(map);
         var zoomControl = L.control.zoom({
